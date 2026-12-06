@@ -35,6 +35,5 @@ jobs:
     if: ${{ vars.PULLD_RELAY_URL != '' }}
     uses: harlan-zw/pulld/.github/workflows/schedule.yml@v0
     with:
-      relay-url: ${{ vars.PULLD_RELAY_URL }}
       routine: ${{ inputs.routine || 'ci-review' }}
       priority: -10
