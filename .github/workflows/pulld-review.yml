@@ -17,7 +17,7 @@ permissions:
 jobs:
   review:
     if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
-    uses: harlan-zw/pulld/.github/workflows/run.yml@3defe88376db774a0c0dddfa8ece29d330e53063 # v0.5.1
+    uses: harlan-zw/pulld/.github/workflows/run.yml@63ac19d896f59791d3ea3fe9bbea18c2b1e1d0ba # v0.5.2
     with:
       relay-url: https://pulld-relay.harlanzw.workers.dev
       allowed-outputs: post_review,comment

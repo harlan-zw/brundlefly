@@ -24,6 +24,6 @@ jobs:
       (github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.issue.state == 'open' && github.event.sender.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
       (github.event_name == 'pull_request_review_comment' && github.event.pull_request.state == 'open' && github.event.pull_request.head.repo.full_name == github.repository && github.event.comment.in_reply_to_id != null && github.event.sender.type == 'User' && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
       (github.event_name == 'pull_request_target' && github.event.pull_request.state == 'open' && github.event.label.name == 'pulld:review' && github.event.sender.type == 'User')
-    uses: harlan-zw/pulld/.github/workflows/run-fork-review.yml@3defe88376db774a0c0dddfa8ece29d330e53063 # v0.5.1
+    uses: harlan-zw/pulld/.github/workflows/run-fork-review.yml@63ac19d896f59791d3ea3fe9bbea18c2b1e1d0ba # v0.5.2
     with:
       relay-url: https://pulld-relay.harlanzw.workers.dev
