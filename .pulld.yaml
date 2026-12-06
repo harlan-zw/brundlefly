@@ -2,6 +2,7 @@
 # Enables Stage 0 PR Gate, shadow Stage 1 Direction scoring against VISION.md,
 # and live Stage 2 visual-ui and bundle-cpu checks.
 version: 1
+prConformance: true
 
 review:
   roles:
