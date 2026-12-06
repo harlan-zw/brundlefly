@@ -10,28 +10,16 @@ concurrency:
 
 permissions:
   id-token: write
-  contents: read
+  contents: write
   pull-requests: write
   issues: write
 
 jobs:
   review:
     if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Exclude large binary assets from snapshot
-        run: rm -rf assets
-      - name: Run Pulld review
-        uses: harlan-zw/pulld@3e31a284c20e3d25175822013b9a4b500fdef620 # v0.5.0
-        with:
-          relay-url: https://pulld-relay.harlanzw.workers.dev
-          prompt: Review this pull request for correctness, security issues, and regressions.
-          allowed-outputs: post_review,comment
-          trust-tier: trusted
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+    uses: harlan-zw/pulld/.github/workflows/run.yml@3defe88376db774a0c0dddfa8ece29d330e53063 # v0.5.1
+    with:
+      relay-url: https://pulld-relay.harlanzw.workers.dev
+      allowed-outputs: post_review,comment
+      trust-tier: trusted
+      prompt: Review this pull request for correctness, security issues, and regressions.
