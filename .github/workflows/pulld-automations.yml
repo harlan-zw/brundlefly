@@ -36,5 +36,6 @@ permissions:
 jobs:
   automation:
     uses: harlan-zw/pulld/.github/workflows/automations.yml@v0
+    secrets: inherit
     with:
       routine: ${{ inputs.routine || 'ci-review' }}
