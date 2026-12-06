@@ -1,0 +1,52 @@
+# Pulld pull request review configuration for harlan-zw/brundlefly.
+# Enables Stage 0 PR Gate, shadow Stage 1 Direction scoring against VISION.md,
+# and live Stage 2 visual-ui and bundle-cpu checks.
+version: 1
+
+review:
+  roles:
+    - correctness
+    - security
+  ignorePaths:
+    - '**/dist/**'
+    - '**/.output/**'
+    - '**/.nuxt/**'
+    - '**/pnpm-lock.yaml'
+    - '**/*.snap'
+  mergeRisk:
+    sensitivePaths:
+      - '.pulld.yaml'
+      - 'VISION.md'
+      - 'AGENTS.md'
+      - 'COPY.md'
+      - 'GLOSSARY.md'
+      - 'skills/**/SKILL.md'
+      - '.github/workflows/**'
+    containedPaths:
+      - 'docs/**'
+      - 'evals/**'
+      - 'README.md'
+
+gate:
+  enabled: true
+  skipProseOnly: true
+  sanityMaxFiles: 3
+  sanityMaxLines: 40
+  directionMode: shadow
+  directionMinLines: 40
+
+checks:
+  - id: visual-ui
+    mode: live
+    paths:
+      - 'website/**'
+    metrics:
+      - accessibility
+      - layout
+  - id: bundle-cpu
+    mode: live
+    paths:
+      - 'scripts/**'
+    metrics:
+      - bundle-size
+      - cpu-time
