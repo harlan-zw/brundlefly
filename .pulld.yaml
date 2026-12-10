@@ -3,6 +3,19 @@
 # and live Stage 2 visual-ui and bundle-cpu checks.
 version: 1
 prConformance: true
+classifierMode: observe
+
+systemProfile:
+  productType: docs
+  description: Collection of self-contained Markdown Agent Skills for human-centered writing, editing, compression, and naming, paired with trigger evals and a Nuxt showcase website.
+  highCostFailureModes:
+    - Breaking standalone skill portability by referencing files outside a skill directory, personal skills, or private paths
+    - Altering skill trigger descriptions or instruction constraints in ways that cause silent mis-triggers or dropped rules
+    - Introducing ungrounded claims, broken canonical brand assets, or glossary and copy drift across skills and website
+  invariants:
+    - Every skill directory works when copied alone with only relative paths to bundled references, templates, and licenses
+    - Skill frontmatter name matches its containing directory and follows standard name and description fields
+    - Instructions preserve user meaning, uncertainty, and explicit reader accessibility (ADHD and dyslexia) without claiming guaranteed authorship
 
 review:
   roles:
