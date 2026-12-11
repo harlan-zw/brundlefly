@@ -69,6 +69,8 @@ Use requested badges from the provider's documented embed. Include alt text and 
 Do not invent badges, slogans, support channels, measurements, or compatibility claims.
 
 Write each feature as `- <emoji> **<feature>:** <why the feature is useful>`.
+Keep each bullet short enough to stay on one desktop line (aim for under 100 characters total; never wrap to two lines).
+Move implementation details, flag lists, and secondary clauses to Guides or API instead of packing them into a feature bullet.
 Keep the benefit concrete and supported. Preserve exact product terms.
 Lead with reader-visible capabilities and outcomes. A list of skills, modules, or exports is an inventory, not necessarily Features.
 Keep useful inventory in a separate discovery or reference section.

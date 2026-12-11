@@ -112,7 +112,7 @@ Adapt to the section, rather than applying every technique mechanically:
 | --- | --- |
 | Tweets and email | Specific meaning, useful direct address, and concise wording |
 | Release notes and docs | Exact versions and references, clear actions, and necessary explanations |
-| READMEs | Requested section order, supported story, parallel features, setup before deeper reference |
+| READMEs | Requested section order, supported story, single-line parallel features, setup before deeper reference |
 | Blogs and essays | Supported perspective, connected ideas, meaningful narrative pacing, and deliberate voice |
 
 Treat commands, code, URLs, identifiers, and approved brand text as exact material outside the prose pass.
